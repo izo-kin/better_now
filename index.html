@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Church Growth - Glory of Christ Church</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+ <!-- Header -->
+<nav id="headerBar" class="px-3 py-2 d-flex align-items-center shadow justify-content-between bg-light position-fixed" style="margin-bottom: 20px;">
+  <!-- Brand -->
+  <div class="d-flex align-items-center">
+    <span class="header-brand fw-bold me-2">Church Growth</span>
+    <span class="sub-brand text-muted">Glory of Christ, Kawaala</span>
+  </div>
+
+   <!-- Theme Toggle Button -->
+<button id="themeToggle" class="btn btn-outline-secondary">
+  <i id="themeIcon" class="fas fa-moon"></i>
+</button>
+  
+  <!-- Toggle button for small screens -->
+  <button class="btn btn-outline-secondary bg-dark text-white d-md-none" id="navToggle">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <!-- Navigation Links for large screens -->
+<ul id="navLinks" class="nav d-none d-md-flex align-items-center mb-0">
+  <li class="nav-item me-3">
+    <a href="#recorded-classes" class="nav-link text-dark d-flex align-items-center">
+      <i class="fas fa-video me-1"></i> Recorded Videos
+    </a>
+  </li>
+  <li class="nav-item me-3">
+    <a href="#library" class="nav-link text-dark d-flex align-items-center">
+      <i class="fas fa-book me-1"></i> Library
+    </a>
+  </li>
+  <li class="nav-item me-3">
+    <a href="#testimonies" class="nav-link text-dark d-flex align-items-center">
+      <i class="fas fa-microphone me-1"></i> Testimony Videos
+    </a>
+  </li>
+  <li class="nav-item me-3">
+    <a href="#learning-series" class="nav-link text-dark d-flex align-items-center">
+      <i class="fas fa-graduation-cap me-1"></i> Learning Series
+    </a>
+  </li>
+  <li class="nav-item me-3">
+    <a href="#devot" class="nav-link text-dark d-flex align-items-center">
+      <i class="fas fa-book-open me-1"></i> Daily Devotional
+    </a>
+  </li>
+  <li class="nav-item">
+    <a href="#events" class="nav-link text-dark d-flex align-items-center">
+      <i class="fas fa-calendar-alt me-1"></i> Events
+    </a>
+  </li>
+</ul>
+</nav>
+
+<!-- Collapsed mobile menu -->
+<div id="mobileNav" class="bg-light shadow position-fixed top-0 start-0 vh-100 w-75 overflow-auto" style="transform: translateX(-100%); transition: transform 0.3s; z-index: 1000;">
+  <ul class="nav flex-column p-3">
+    <li class="nav-item mb-2">
+      <a href="#recorded-classes" class="nav-link text-dark d-flex align-items-center">
+        <i class="fas fa-video me-2"></i> Recorded Videos
+      </a>
+    </li>
+    <li class="nav-item mb-2">
+      <a href="#library" class="nav-link text-dark d-flex align-items-center">
+        <i class="fas fa-book me-2"></i> Library
+      </a>
+    </li>
+    <li class="nav-item mb-2">
+      <a href="#testimonies" class="nav-link text-dark d-flex align-items-center">
+        <i class="fas fa-microphone me-2"></i> Testimony Videos
+      </a>
+    </li>
+    <li class="nav-item mb-2">
+      <a href="#bible-series" class="nav-link text-dark d-flex align-items-center">
+        <i class="fas fa-graduation-cap me-2"></i> Learning Series
+      </a>
+    </li>
+    <li class="nav-item mb-2">
+      <a href="#devot" class="nav-link text-dark d-flex align-items-center">
+        <i class="fas fa-book-open me-2"></i> Daily Devotional
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="#events" class="nav-link text-dark d-flex align-items-center">
+        <i class="fas fa-calendar-alt me-2"></i> Events
+      </a>
+    </li>
+  </ul>
+</div>
+
+<!-- Overlay -->
+<div id="overlay" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0, 0, 0, 0.205); z-index:998;"></div>
+
+<section id="announcements" class="text-center my-4 position-relative container my-3" style="padding: 10px; border-color: #1ddb56; position: relative; top: 6vh;">
+<h2 class="animated-underline mb-4">Live Announcements</h2>
+  <div class="d-flex justify-content-center align-items-center flex-column flex-md-row gap-2">
+<div id="announcement" 
+     class="fw-bold p-2 rounded small-announcement" 
+     style="min-height: 4.9rem; max-width: 70vw; 
+            text-align: left; margin-bottom: 20px; position: relative; top: 2vh;">
+</div>
+
+<section class="church-growth">
+  <div class="title-with-logo">
+    <img src="glor.png" alt="Church Logo" class="logo">
+    <h2 class="section-title">You Are <span id="sp">Welcome</span></h2>
+  </div>
+  
+  <p class="section-description">
+    "<a href="https://gloryofchristug.org/" target="_blank">Glory of Christ Church Kawaala</a> Church Growth Department 
+    <span class="short-text text-dark" style="font-weight: 400;">is dedicated to teaching and guiding members...</span>
+    <span class="more-text text-dark">
+      to grow in their faith and knowledge of Christ. Through biblical teachings and spiritual mentorship, we aim to 
+      strengthen the body of Christ and nurture a deeper relationship with God.
+    </span>
+  </p>
+  
+  <button class="read-more-btn">Read More</button>
+</section>
+
+<!--<section class="image-section">
+  <img src="bible.png"  alt="Bible" class="responsive-img img2">
+</section>-->
+
+    <!--<div class="mt-2">
+      <button onclick="startReadingAll()" class="btn btn-sm btn-info me-2">🔊 Read All</button>
+      <button onclick="stopReadingAll()" class="btn btn-sm" style="background: #f52828;">⏹️ Stop</button>
+    </div>
+  </div>
+  <div id="listeningOverlay" class="position-absolute top-0 start-0 w-100 h-50 d-none justify-content-center align-items-center bg-dark bg-opacitydtext-dark" style="z-index: 10; margin-top: 60px;">
+    <h4 style="position: relative; top: 3vh;">🔊 Listening to announcements...</h4>
+  </div>-->
+</section>
+
+<!-- Horizontal Divider Section -->
+<section class="divider-section py-4">
+  <div class="container text-center">
+    <hr class="divider-line">
+  </div>
+</section>
+
+<section id="classes" class="container my-5" style="padding: 10px; position: relative; top: -18vh;">
+  <h2 class="text-center mb-4">Church Growth Classes</h2>
+  <p class="text-center fst-italic mb-5">
+    "And the Lord added to their number daily those who were being saved." – Acts 2:47
+</p>
+  <div class="position-relative">
+    <button class="btn btn-light position-absolute start-0 top-50 translate-middle-y z-1 bg-dark" style="font-size: 19.5px; color: #eef3ef; font-weight: 900; margin-top: 195px; margin-left: 250px;" onclick="scrollCards(-1)">&lt;</button>
+    <div class="d-flex overflow-auto gap-3 pb-3" id="classCarousel">
+
+      <!-- Encounter Class -->
+      <div class="card h-100 shadow boxy" style="min-width: 300px; background: #9ea59fb4;">
+        <img src="tich.png" class="card-img-top tich" alt="Encounter Class">
+        <div class="card-body" style="background: #ffffffdc;">
+          <h5 class="card-title d-flex align-items-center gap-2">
+            <img src="glor.png" alt="logo" style="height: 24px;"> 1.Encounter Class
+          </h5>
+          <p class="card-text">
+            Discover a deeper relationship with God and experience personal revival.  
+            This class helps you overcome past struggles, understand God’s grace,  
+            and prepare for a fresh start in your walk of faith. Starts next Sunday.
+          </p>
+          <button class="btn btn-outline-success" style="padding: 12px 28px; font-size: 1.2rem; font-weight: 600;" onclick="promptJoin('Encounter Class')">Join</button>
+        </div>
+      </div>
+
+      <!-- Transformation Class -->
+      <div class="card h-150 shadow boxy" style="min-width: 300px; background: #9ea59fb4;">
+        <img src="tich.png" class="card-img-top tich" alt="Transformation Class">
+        <div class="card-body" style="background: #ffffffdc;">
+          <h5 class="card-title d-flex align-items-center gap-2">
+            <img src="glor.png" alt="logo" style="height: 24px;"> 2.Transformation Class
+          </h5>
+          <p class="card-text">
+            Lay a strong foundation in your Christian journey.  
+            Here you’ll learn the basics of faith, prayer, fellowship, and living a Christ-centered life.  
+            Perfect for those new to the church or seeking renewal. Every Saturday at 10am.
+          </p>
+        </div>
+      </div>
+
+      <!-- Membership Class -->
+      <div class="card h-100 shadow boxy" style="min-width: 300px; background: #9ea59fb4;">
+        <img src="tich.png" class="card-img-top tich" alt="Membership Class">
+        <div class="card-body" style="background: #ffffffdc;">
+          <h5 class="card-title d-flex align-items-center gap-2">
+            <img src="glor.png" alt="logo" style="height: 24px;"> 3.Membership Class
+          </h5>
+          <p class="card-text">
+            Learn what it truly means to belong to the family of Christ.  
+            Understand our church vision, values, and commitments,  
+            and discover how you can actively participate in building God’s kingdom.  
+            Join us every Sunday at 12pm.
+          </p>
+        </div>
+      </div>
+
+      <!-- Servant's Heart Class -->
+      <div class="card h-100 shadow boxy" style="min-width: 300px; background: #9ea59fb4;">
+        <img src="tich.png" class="card-img-top tich" alt="Servant's Heart Class">
+        <div class="card-body" style="background: #ffffffdc;">
+          <h5 class="card-title d-flex align-items-center gap-2">
+            <img src="glor.png" alt="logo" style="height: 24px;"> 4.Servant's Heart Class
+          </h5>
+          <p class="card-text">
+            Develop the humility and passion to serve just like Jesus did.  
+            This class equips you to identify your gifts,  
+            cultivate a lifestyle of service, and impact lives in ministry and beyond.  
+            Saturdays at 3pm.
+          </p>
+        </div>
+      </div>
+
+      <!-- Christology Class -->
+<div class="card h-100 shadow boxy" style="min-width: 300px; background: #9ea59fb4;">
+  <img src="tich.png" class="card-img-top tich" alt="Christology Class">
+  <div class="card-body" style="background: #ffffffdc;">
+    <h5 class="card-title d-flex align-items-center gap-2">
+      <img src="glor.png" alt="logo" style="height: 24px;"> 5.Christology Class
+    </h5>
+    <p class="card-text">
+      This class reveals Christ from the very first chapter of the Bible to the last.  
+      Discover how every scripture points to Jesus, deepening your understanding  
+      of His identity, mission, and eternal significance.  
+      Every Sunday at 4pm.
+    </p>
+  </div>
+</div>
+
+      <!-- Shepherd Class -->
+      <div class="card h-100 shadow boxy" style="min-width: 300px; background: #9ea59fb4;">
+        <img src="tich.png" class="card-img-top tich" alt="Shepherd Class">
+        <div class="card-body" style="background: #ffffffdc;">
+          <h5 class="card-title d-flex align-items-center gap-2">
+            <img src="glor.png" alt="logo" style="height: 24px;"> 6.Shepherd Class
+          </h5>
+          <p class="card-text">
+            Learn how to lead, guide, and care for others with wisdom and compassion.  
+            This class trains you in pastoral care, mentorship,  
+            and effective leadership rooted in biblical principles.  
+            Every Sunday at 4pm.
+          </p>
+        </div>
+      </div>
+
+      <!-- Discipleship Class -->
+      <div class="card h-100 shadow boxy" style="min-width: 300px; background: #9ea59fb4;">
+        <img src="tich.png" class="card-img-top tich" alt="Discipleship Class">
+        <div class="card-body" style="background-color:#ffffffdc; color:#1a1b1b;">
+          <h5 class="card-title d-flex align-items-center gap-2">
+            <img src="glor.png" alt="logo" style="height: 24px;"> 7.Discipleship Class
+          </h5>
+          <p class="card-text">
+            Grow strong spiritually and live as a true follower of Christ.  
+            You’ll be equipped to study the Word, share the gospel,  
+            and live out your faith with boldness.  
+            Available in both online and physical sessions.
+          </p>
+          <button class="btn btn-outline-success" style="padding: 12px 28px; font-size: 1.2rem; font-weight: 600;" onclick="promptJoin('Discipleship Class')">Join</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+      <!-- Complete Pending Classes -->
+      <div class="card h-100 shadow border-light border-2" style="min-width: 300px;">
+        <div class="card-body" style="background-color:  #292b29c0;">
+          <h5 class="card-title d-flex align-items-center gap-2 text-light">
+      <img src="glor.png" alt="logo" style="height: 24px;"> Pending Completion
+          </h5>
+          <p class="card-text text-light">Didn't finish a previous class? You can omplete it now!</p>
+          <button class="btn btn-outline-light glow-border" onclick="promptJoin('Continuing Class')">Complete Pending Classes</button>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-light position-relative end-0 top-50 translate-middle-y z-1 bg-dark" style="font-size: 20px; font-weight: 900; color: #eef3ef; margin-top: -69.5vh; left: 82vw;" onclick="scrollCards(1)">&gt;</button>
+  </div>
+
+  <!-- Continue Previous Class Button 
+ <div class="text-center mt-4">
+  <button class="btn btn-outline-dark glow-border border border-3" onclick="promptJoin('Continuing Class')">
+    Continue from Previous Class
+  </button>
+</div>-->
+</section>
+
+<!-- Modal for Join/Continue -->
+<div class="modal fade" id="joinClassModal" tabindex="-1" aria-labelledby="joinClassModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header" style="position: relative; top: 5vh;">
+        <h5 class="modal-title text-dark" id="joinClassModalLabel">Class Action</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="classForm" method="POST" action="save_class.php">
+          <input type="hidden" name="className" id="className">
+          <div class="text-dark" id="formFields"></div>
+          <button type="submit" class="btn btn-primary mt-3">Submit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <section id="enter">
+    <div class="progress my-3" id="classProgressWrap" style="height: 14px; display:none;">
+  <div class="progress-bar" id="classProgressBar" role="progressbar" style="width:0%">0%</div>
+</div>
+<div id="topicsHint" class="text-muted small mb-2" style="display:none;">
+  Complete either the PDF or the Audio to finish a topic. Topics unlock in order.
+</div>
+
+<div class="modal fade" id="enrollKeyModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Enter Enrollment Key</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-2">This class requires an enrollment key from your teacher.</p>
+        <input type="text" id="enrollKeyInput" class="form-control" placeholder="Enter key">
+        <div id="enrollKeyMsg" class="mt-2 small text-danger" style="display:none;"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-success" id="submitEnrollKeyBtn">Validate Key</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="examModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Final Exam</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div id="examIntro" class="mb-3 text-muted">
+          50 questions • Pass mark: 60%
+        </div>
+        <form id="examForm"></form>
+        <div id="examResult" class="mt-3"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-primary" id="submitExamBtn" disabled>Submit Exam</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <!-- Main Enter Button -->
+  <div id="mainSection" class="text-center">
+    <button id="enterBtn" class="main-btn">Enter Online Classes</button>
+  </div>
+
+  <!-- Levels Section -->
+  <div id="levelsSection" class="hidden text-center fade-section">
+    <h2 class="mb-4">Select Level</h2>
+    <div class="d-grid gap-3 col-6 mx-auto">
+      <button class="btn btn-primary" onclick="showClasses(1)">Level 1</button>
+      <button class="btn btn-success" onclick="showClasses(2)">Level 2</button>
+      <button class="btn btn-warning" onclick="showClasses(3)">Level 3</button>
+    </div>
+    <button class="btn btn-secondary mt-4" onclick="goBack('mainSection')">⬅ Back</button>
+  </div>
+
+  <!-- Classes Section -->
+  <div id="classesSection" class="hidden text-center fade-section">
+    <h2 id="classesTitle" class="mb-4"></h2>
+    <div id="classesList" class="d-grid gap-3 col-8 mx-auto"></div>
+    <button class="btn btn-secondary mt-4" onclick="goBack('levelsSection')">⬅ Back</button>
+  </div>
+
+  <!-- Topics Section -->
+  <div id="topicsSection" class="hidden text-center fade-section">
+    <h2 id="topicsTitle" class="mb-4"></h2>
+    <div id="topicsList" class="d-grid gap-3 col-10 mx-auto"></div>
+    <button class="btn btn-secondary mt-4" onclick="goBack('classesSection')">⬅ Back</button>
+  </div>
+  </section>
+  
+<!-- Video Testimonies Section -->
+<section class="container mb-5" style="padding: 10px; position: relative; top: -19vh;" id="testimonies">
+  <div class="text-center mb-3" style="position: relative; top: 2vh;">
+    <h3>Testimony Videos</h3>
+    <small>Witness from those that have finished different classes!</small>
+  </div>
+
+  <div class="mb-2">
+    <video id="main-video" width="100%" height="300" controls>
+      <source src="bil.mp4" type="video/mp4">
+    </video>
+    <p class="text-center fw-bold mt-2" id="video-caption">Isaac Musasizi - Encounter Class</p>
+  </div>
+
+  <div class="video-scroll d-flex overflow-auto gap-3">
+    <div class="text-center" onclick="loadVideo(this)">
+      <video src="bil.mp4" muted class="rounded" width="150" data-caption="John Doe - Encounter Class"></video>
+      <p class="small mt-1 mb-0">Isaac Musasizi<br><em>Encounter Class</em></p>
+    </div>
+    <div class="text-center" onclick="loadVideo(this)">
+      <video src="bil.mp4" muted class="rounded" width="150" data-caption="Grace Namiiro - Membership Class"></video>
+      <p class="small mt-1 mb-0">Grace Namiiro<br><em>Membership Class</em></p>
+    </div>
+    <div class="text-center" onclick="loadVideo(this)">
+      <video src="bil.mp4" muted class="rounded" width="150" data-caption="Moses K - Shepherd Class"></video>
+      <p class="small mt-1 mb-0">Moses K<br><em>Shepherd Class</em></p>
+    </div>
+  </div>
+</section>
+
+<section id="events">
+  <div class="text-center mb-3" style="position: relative; top: -16vh;">
+    <h3>Events</h3>
+    <small>Events conducted by the department</small>
+  </div>
+<div class="picScroll" id="slideArea">
+  <div class="picLine" id="autoLine">
+    <div class="picBlock">
+      <img src="gloryb.jpg" alt="Slide 1">
+      <div class="actionWord bg-light" onclick="toggleText(this)">About</div>
+      <div class="infoBox">
+        <div>
+          <p>This is the description for Slide 1. Here you can write anything relevant.</p>
+        </div>
+        <div class="hideTrigger" onclick="closeText(this)">Close</div>
+      </div>
+    </div>
+    <div class="picBlock">
+      <img src="5.jpg" alt="Slide 2">
+      <div class="actionWord bg-light" onclick="toggleText(this)">About</div>
+      <div class="infoBox">
+        <div>
+          <p>This is the description for Slide 2. More custom content can be added here.</p>
+        </div>
+        <div class="hideTrigger" onclick="closeText(this)">Close</div>
+      </div>
+    </div>
+    <div class="picBlock">
+      <img src="mir.jpg" alt="Slide 3">
+      <div class="actionWord bg-light" onclick="toggleText(this)">About</div>
+      <div class="infoBox">
+        <div>
+          <p>This is the description for Slide 3. Final slide in this demo set.</p>
+        </div>
+        <div class="hideTrigger" onclick="closeText(this)">Close</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</section>
+
+<!-- Book Library Section -->
+<section id="library" class="container my-5" style="position: relative; top: -5vh;">
+  <div class="text-center mb-3" style="position: relative; top: -2vh;">
+  <h2 style="position: relative; top: -5vh;">📚 Library</h2>
+  <small>Access our mobile library with various books</small>
+  </div>
+  <!-- Main Card -->
+  <div class="card shadow-lg border-0">
+    <div class="card-body">
+      <h5 class="card-title">Books by Class</h5>
+      <p class="card-text">Explore books of different classes. Click to view available books.</p>
+      
+      <!-- List of Classes -->
+      <div class="list-group">
+        <a class="list-group-item list-group-item-action" data-bs-toggle="collapse" href="#classOne" role="button">
+          View Books
+        </a>
+        <div class="collapse" id="classOne">
+          <div class="card card-body">
+            <div class="row">
+              <!-- Book 1 -->
+              <div class="col-md-4 text-center mb-3">
+                <a href="books/english1.pdf" target="_blank">
+                  <img src="bible.png" class="img-fluid rounded shadow-sm" alt="Encounter" style="width: 50%; height: auto;"> 
+                  <p class="mt-2 text-dark">English for Beginners</p>
+                </a>
+              </div>
+              <!-- Book 2 -->
+              <div class="col-md-4 text-center mb-3">
+                <a href="books/math1.pdf" target="_blank">
+                  <img src="bible.png" class="img-fluid rounded shadow-sm" alt="Transformation" style="width: 50%; height: auto;">
+                  <p class="mt-2 text-dark">Basic Math Concepts</p>
+                </a>
+              </div>
+              <!-- Book 3 -->
+              <div class="col-md-4 text-center mb-3">
+                <a href="books/science1.pdf" target="_blank">
+                  <img src="bible.png" class="img-fluid rounded shadow-sm" alt="Membership" style="width: 50%; height: auto;">
+                  <p class="mt-2 text-dark">Science Made Easy</p>
+                </a>
+              </div>
+            </div>
+            <!-- Back button -->
+            <div class="text-center mt-3">
+              <button class="btn btn-outline-dark" data-bs-toggle="collapse" data-bs-target="#classOne">
+                ← Back
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- More classes can be added the same way -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bible Quiz Section -->
+ <section id="bible-quiz" class="p-6 rounded-xl max-w-4xl mx-auto my-8" style="padding: 10px;">
+  <h2 class="text-3xl font-bold text-center mb-4">Bible Quiz Challenge</h2>
+  <div id="quiz-countdown" class="text-center mb-4" style="font-weight: 600;"></div>
+  <div id="quiz-container" class="space-y-6" style="margin: 1rem;">
+    <div id="pre-quiz">
+      <p class="text-center mb-4">Bible quiz is open every Friday! Don't miss out.</p>
+      <button id="start-quiz-btn" class="bg-green-600 hover:bg-green-700 text-dark py-2 px-6 rounded mx-auto d-block">Start Quiz</button>
+    </div>
+
+    <form id="quiz-form" class="space-y-6" style="display:none; margin-top: 1rem;">
+      <div id="attempt-timer" style="font-weight: bold; font-size: 1.3rem; text-align:center; margin-bottom: 1rem;"></div>
+
+      <div class="grid md:grid-cols-2 gap-4">
+        <input type="text" name="name" placeholder="Full Name" required class="p-3 rounded border border-gray-300 w-full text-black">
+        <input type="tel" name="phone" placeholder="Phone Number" required class="p-3 rounded border border-gray-300 w-full text-black">
+        <input type="tel" name="userWhatsapp" placeholder="Your WhatsApp Number (e.g. 2567XXXXXXXX)" required class="p-3 rounded border border-gray-300 w-full text-black" pattern="^\d{9,15}$" title="Enter a valid WhatsApp number including country code">
+        <input type="text" name="leader" placeholder="Fellowship Leader Name" required class="p-3 rounded border border-gray-300 w-full text-black">
+        <input type="tel" name="leaderContact" placeholder="Fellowship Leader Contact" required class="p-3 rounded border border-gray-300 w-full text-black">
+        <select name="lineage" required class="p-3 rounded border border-gray-300 w-full text-black">
+          <option value="">Select Lineage</option>
+          <option>Esther</option><option>David</option><option>Daniel</option><option>Israel</option>
+          <option>Nehemiah</option><option>Joshua</option><option>Moses</option><option>Elijah</option>
+          <option>Solomon</option><option>Deborah</option><option>Joseph</option><option>Ephraim</option>
+        </select>
+      </div>
+
+      <div id="lineage-warning" style="color: yellow; font-weight: 700; text-align:center; display:none; margin-top: 10px;">You have already attempted!</div>
+
+      <div id="quiz-questions" class="space-y-4 mt-4"></div>
+      <button type="submit" class="bg-green-700 hover:bg-green-dtext-dark px-6 py-2 rounded mt-2">Submit Quiz</button>
+    </form>
+
+    <div id="post-quiz-message" class="text-center mt-4" style="font-size: 1.1rem;"></div>
+
+    <section id="devot">
+      <h2 class="text-3xl font-bold text-center mb-4" style="position: relative; top: 2vh;">Daily devotion</h2>
+
+    <div id="verse-today" class="mt-8 text-center" style="font-style: italic; font-size: 1rem; background: #035819; color: #e6dede; padding: 10px;">
+    </div>
+    </section>
+  </div>
+</section>
+
+
+<section id="projects" class="py-5">
+  <div class="container">
+    <h2 class="text-center mb-4">Church Growth Projects</h2>
+
+    <!-- Category Buttons -->
+    <div class="d-flex justify-content-center mb-3 flex-wrap">
+      <button class="btn btn-success mx-1 active" data-category="ongoing">Ongoing</button>
+      <button class="btn btn-outline-success mx-1" data-category="upcoming">Upcoming</button>
+      <button class="btn btn-outline-success mx-1" data-category="completed">Completed</button>
+    </div>
+
+    <!-- Slider -->
+    <div class="position-relative" style="max-width: 900px; margin: 0 auto;">
+      <button id="btn-prev" class="btn btn-secondary position-absolute top-50 start-0 translate-middle-y z-2">
+        ❮
+      </button>
+
+      <div class="overflow-hidden" id="slider-container" style="min-height: 350px;">
+        <div id="project-slider" class="d-flex transition-all" style="transition: transform 0.6s ease;">
+          <!-- ✅ Items will be injected here -->
+        </div>
+      </div>
+
+      <button id="btn-next" class="btn btn-secondary position-absolute top-50 end-0 translate-middle-y z-2">
+        ❯
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="fundraise" class="container my-5" style="padding: 10px; position: relative; top: -15vh;">
+  <h3 class="text-center mb-3">Support Church Growth</h3>
+  <p class="text-center mb-4">Your contribution helps us continue building and expanding God's work.</p>
+
+  <div class="text-center mb-3">
+    <label class="form-label">Select Amount to Give:</label>
+    <div class="d-flex justify-content-center flex-wrap gap-3">
+      <button class="btn btn-outline-success" onclick="selectAmount(1000)">UGX 1,000</button>
+      <button class="btn btn-outline-success" onclick="selectAmount(5000)">UGX 5,000</button>
+      <button class="btn btn-outline-success" onclick="selectAmount(10000)">UGX 10,000</button>
+      <button class="btn btn-outline-success" onclick="selectAmount(20000)">UGX 20,000</button>
+      <input type="number" id="customAmount" class="form-control w-auto" placeholder="Custom Amount" onchange="selectCustomAmount()">
+    </div>
+  </div>
+
+  <div class="text-center mt-4">
+    <p><strong>Selected Amount:</strong> <span id="selectedAmount">None</span></p>
+    <button class="btn btn-success" style="z-index: 100;" onclick="proceedToPayment()" id="proceedBtn" disabled>Proceed to Support</button>
+  </div>
+</section>
+
+<!-- Recorded Classes Section -->
+<section id="recorded-classes" class="container my-5">
+  <h2 class="text-center mb-4">🎥 Recorded Class Sessions</h2>
+
+  <!-- Search Bar -->
+  <div class="mb-4">
+    <input type="text" id="videoSearch" class="form-control" placeholder="Search by video title or teacher...">
+  </div>
+
+  <!-- Navigation Tabs for Classes -->
+  <ul class="nav nav-tabs mb-4" id="classTabs">
+    <li class="nav-item"><a class="nav-link active" href="#" data-class="All">All Classes</a></li>
+    <li class="nav-item"><a class="nav-link" href="#" data-class="Daniel">Encounter</a></li>
+    <li class="nav-item"><a class="nav-link" href="#" data-class="Moses">Transformation</a></li>
+    <li class="nav-item"><a class="nav-link" href="#" data-class="Esther">Membership</a></li>
+  </ul>
+
+  <div id="videoContainer" class="d-flex flex-nowrap overflow-auto g-4 py-2">
+  <!-- Video cards will be dynamically injected here via JS -->
+</div>
+  <!-- Pagination Controls -->
+  <nav>
+    <ul class="pagination justify-content-center mt-4" id="pagination"></ul>
+  </nav>
+</section>
+
+<section class="container my-5" id="enrollment-calendar-section" style="padding: 10px; position: relative; top: -10vh;">
+  <h2 class="text-center mb-4">Class Enrollment Calendar</h2>
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <button class="btn btn-outline-success" id="prevMonthBtn">&lt; Prev</button>
+    <h4 id="calendarMonthYear" class="mb-0"></h4>
+    <button class="btn btn-outline-success" id="nextMonthBtn">Next &gt;</button>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-bordered text-center" id="calendarTable">
+      <thead class="table-success">
+        <tr>
+          <th>Sun</th>
+          <th>Mon</th>
+          <th>Tue</th>
+          <th>Wed</th>
+          <th>Thu</th>
+          <th>Fri</th>
+          <th>Sat</th>
+        </tr>
+      </thead>
+      <tbody id="calendarBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Enrollment Info Modal -->
+<div class="modal fade" id="enrollmentModal" tabindex="-1" aria-labelledby="enrollmentModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-dark" style="margin-top: 6vh;" id="enrollmentModalLabel">Enrollments on <span id="modalDate"></span></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-dark" id="enrollmentDetails">
+        <!-- Dynamic content here -->
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- 📖 Bible Series Section -->
+<section id="bible-series" class="py-5" style="padding: 10px; position: relative; top: -12vh;">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-3">📖 Learning Series: History of Glory of Christ</h2>
+    <p class="lead mdtext-dark">
+      Join us every week for a powerful episode about the life and teachings of Jesus Christ.  
+      <br><strong>Don't miss out—your spirit will be uplifted!</strong>
+    </p>
+
+    <!-- 🎥 YouTube Video Embed -->
+    <div class="ratio ratio-16x9 mb-4">
+      <iframe src="https://www.youtube.com/embed/pCSiySg23Zw" 
+              title="Bible Series - Jesus Christ" 
+              allowfullscreen></iframe>
+    </div>
+
+    <p>
+      New episodes posted weekly. <br> Stay connected, stay blessed. 🙏
+    </p>
+  </div>
+</section>
+
+<section class="container my-5 text-center" style="padding: 10px; position: relative; top: -18vh;">
+  <h3 class="mb-3">Grow & Share the Word</h3>
+
+  <blockquote class="blockquote">
+    <p class="mb-0 fs-5">"Study to show thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth."</p>
+    <footer class="blockquote-footer mt-2">2 Timothy 2:15 (KJV)</footer>
+  </blockquote>
+
+  <p class="mt-4">Be a part of this mission. Invite a friend to grow with us and help spread the Gospel far and wide!</p>
+
+  <div class="d-flex justify-content-center gap-3 mt-3 flex-wrap share">
+    <a class="btn btn-success" href="https://wa.me/?text=Check%20out%20this%20amazing%20church%20site:%20https://yourchurchsite.com" target="_blank">
+      Share on WhatsApp
+    </a>
+    <a class="btn btn-primary" href="https://www.facebook.com/sharer/sharer.php?u=https://yourchurchsite.com" target="_blank">
+      Share on Facebook
+    </a>
+    <button class="btn btn-warning" style="position: relative; top: 5vh;" onclick="copyLink()">Copy site Link</button>
+  </div>
+
+  <p id="copyStatus" class="mt-2 text-success" style="display: none; position: relative; top: 5vh;">Link copied!</p>
+</section>
+
+
+<footer class="text-center text-lg-start mt-5 pt-4 pb-3" style="margin-bottom: 70px; position: relative; top: -10vh;">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <div class="col-md-6 mb-3 mb-md-0">
+        <p class="mb-1">© 2025 Glory of Christ Church Kawaala. All Rights Reserved.</p>
+        <p class="mb-0">Contact: <a href="mailto:info@glorychurch.org" class="text-decoration-underline">info@glorychurch.org</a> | 
+        <a href="tel:+256700000000" class="text-decoration-underline">+256 700 000000</a></p>
+      </div>
+
+      <div class="col-md-6 text-md-end">
+        <a href="https://facebook.com/yourchurch" target="_blank" class="me-3">
+          <i class="fab fa-facebook fa-lg"></i>
+        </a>
+        <a href="https://wa.me/256700000000" target="_blank" class="me-3">
+          <i class="fab fa-whatsapp fa-lg"></i>
+        </a>
+        <a href="mailto:info@glorychurch.org">
+          <i class="fas fa-envelope fa-lg"></i>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+<nav class="bottom-nav d-flex justify-content-around align-items-center py-2 shadow-lg" 
+     style="background: #202020; position: fixed; bottom: 0; left: 0; width: 100%; z-index: 1000;">
+  <a href="#announcements" class="text-light text-center active">
+    <i class="fas fa-home"></i>
+    <div class="nav-label">Home</div>
+  </a>
+  <a href="#classes" class="text-light text-center">
+    <i class="fas fa-chalkboard-teacher"></i>
+    <div class="nav-label">Classes</div>
+  </a>
+  <a href="#bible-quiz" class="text-light text-center">
+    <i class="fas fa-book-open"></i>
+    <div class="nav-label">Quiz</div>
+  </a>
+  <a href="#projects" class="text-light text-center">
+    <i class="fas fa-hammer"></i>
+    <div class="nav-label">Projects</div>
+  </a>
+  <a href="#fundraise" class="text-light text-center">
+    <i class="fas fa-donate"></i>
+    <div class="nav-label">Support</div>
+  </a>
+  <a href="#enrollment-calendar-section" class="text-light text-center">
+    <i class="fas fa-calendar-alt"></i>
+    <div class="nav-label">Calendar</div>
+  </a>
+</nav>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
